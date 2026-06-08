@@ -1,6 +1,6 @@
 
 
-### By Cyfrin Updraft (Patrick Colins)
+## About test
 
 ### Stages
 1. Unit
