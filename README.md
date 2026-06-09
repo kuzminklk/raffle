@@ -10,7 +10,7 @@ Chainlink VRF
 
 
 ### Status
-Developed, but problems with deployment to testnet (high cost for VRF)
+Finished, but problems with deployment to testnet (high cost for VRF)
 
 ### To-tos
 - Clean dependencies
