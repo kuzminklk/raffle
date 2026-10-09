@@ -1,16 +1,13 @@
-
-
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8.19; 
+pragma solidity ^0.8.19;
 
-import { Script } from "forge-std/Script.sol";
-import { Test } from "forge-std/Test.sol";
-import { CommonBase } from "forge-std/Base.sol";
-import { VRFCoordinatorV2_5Mock } from "chainlink-evm/contracts/src/v0.8/vrf/mocks/VRFCoordinatorV2_5Mock.sol";
+import {Script} from "forge-std/Script.sol";
+import {Test} from "forge-std/Test.sol";
+import {CommonBase} from "forge-std/Base.sol";
+import {VRFCoordinatorV2_5Mock} from "chainlink-evm/contracts/src/v0.8/vrf/mocks/VRFCoordinatorV2_5Mock.sol";
 
-import { LinkToken } from "test/mocks/LinkToken.sol";
-
+import {LinkToken} from "test/mocks/LinkToken.sol";
 
 contract Constants is Test {
 	// Chains Ids
@@ -31,9 +28,7 @@ contract Constants is Test {
 	uint256 public constant SUBSCRIPTION_FUND_AMOUT = 1 ether; // Equal 1 LINK
 }
 
-
 contract HelperConfig is Script, Constants {
-
 	error HelperConfig__InvalidChainId();
 
 	struct NetworkConfig {
@@ -51,24 +46,24 @@ contract HelperConfig is Script, Constants {
 
 	mapping(uint256 chainId => NetworkConfig) public networkConfigs;
 
-	constructor () {
+	constructor() {
 		networkConfigs[ETH_SEPOLIA_CHAIN_ID] = getSepoliaConfig();
 		networkConfigs[ANVIL_CHAIN_ID] = getOrCreateAnvilConfig();
 	}
 
-	function getNetworkConfig() public view returns(NetworkConfig memory) {
+	function getNetworkConfig() public view returns (NetworkConfig memory) {
 		return getConfigByChainId(block.chainid);
 	}
 
-	function getConfigByChainId(uint256 chainId) public view returns(NetworkConfig memory) {
-		if(networkConfigs[chainId].vrfCoordinatorContract != address(0)) {
+	function getConfigByChainId(uint256 chainId) public view returns (NetworkConfig memory) {
+		if (networkConfigs[chainId].vrfCoordinatorContract != address(0)) {
 			return networkConfigs[chainId];
 		} else {
 			revert HelperConfig__InvalidChainId();
 		}
 	}
 
-	function getSepoliaConfig() public pure returns(NetworkConfig memory) {
+	function getSepoliaConfig() public pure returns (NetworkConfig memory) {
 		return NetworkConfig({
 			entranceFee: 0.01 ether, // 1e16
 			interval: 30, // 30 seconds
@@ -81,15 +76,15 @@ contract HelperConfig is Script, Constants {
 		});
 	}
 
-	function getOrCreateAnvilConfig() public returns(NetworkConfig memory) {
-		
-		if(networkConfig.vrfCoordinatorContract != address(0)) {
+	function getOrCreateAnvilConfig() public returns (NetworkConfig memory) {
+		if (networkConfig.vrfCoordinatorContract != address(0)) {
 			return networkConfig;
 		}
 
 		vm.startBroadcast();
-			VRFCoordinatorV2_5Mock vrfCoordinatorMock = new VRFCoordinatorV2_5Mock(MOCK_BASE_FEE, MOCK_GAS_PRICE_LINK, MOCK_WEI_PER_LINK);
-			LinkToken linkTokenContract = new LinkToken();
+		VRFCoordinatorV2_5Mock vrfCoordinatorMock =
+			new VRFCoordinatorV2_5Mock(MOCK_BASE_FEE, MOCK_GAS_PRICE_LINK, MOCK_WEI_PER_LINK);
+		LinkToken linkTokenContract = new LinkToken();
 		vm.stopBroadcast();
 
 		return NetworkConfig({
@@ -103,5 +98,4 @@ contract HelperConfig is Script, Constants {
 			account: CommonBase.DEFAULT_SENDER
 		});
 	}
-
 }

@@ -1,14 +1,14 @@
-
-
-## About test
+## About testing
 
 ### Stages
+
 1. Unit
 2. Integration
 3. Forked
 4. Staging (Testnets)
 
 ### Types
+
 - Fuzz
 - Stateful fuzz
 - Stateless fuzz
